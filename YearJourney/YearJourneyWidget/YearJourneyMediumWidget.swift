@@ -36,10 +36,28 @@ struct YearJourneyMediumProvider: TimelineProvider {
         WidgetConfig.load(for: .medium)
     }
 
-    private func currentDayEvent() -> ActiveDayEvent? {
+    private func currentDayEvent(on date: Date = Date()) -> ActiveDayEvent? {
         guard AppGroupStore.defaults.bool(forKey: WidgetKeys.isPurchased) else { return nil }
         let events = DayEventStore.load()
-        return DayEventCalculator.activeEvent(from: events)
+        return DayEventCalculator.activeEvent(from: events, on: date)
+    }
+
+    private func nextMidnight(after date: Date) -> Date? {
+        let calendar = Calendar.current
+        return calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date))
+    }
+
+    private func makeEntry(for date: Date, theme: ThemeAssets, config: WidgetConfig) -> YearJourneyMediumEntry {
+        let info = ProgressCalculator.yearProgress(for: date)
+        return YearJourneyMediumEntry(
+            date: date,
+            progress: info.progress,
+            dayOfYear: info.dayOfYear,
+            totalDaysInYear: info.totalDaysInYear,
+            theme: theme,
+            config: config,
+            activeDayEvent: currentDayEvent(on: date)
+        )
     }
 
     func placeholder(in context: Context) -> YearJourneyMediumEntry {
@@ -72,35 +90,18 @@ struct YearJourneyMediumProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<YearJourneyMediumEntry>) -> ()) {
         activateThemeEventsIfNeeded()
         let now = Date()
-        let info = ProgressCalculator.yearProgress(for: now)
         let theme = currentTheme()
         let config = currentConfig()
-        let activeEvent = currentDayEvent()
-
-        let entry = YearJourneyMediumEntry(
-            date: info.date,
-            progress: info.progress,
-            dayOfYear: info.dayOfYear,
-            totalDaysInYear: info.totalDaysInYear,
-            theme: theme,
-            config: config,
-            activeDayEvent: activeEvent
-        )
 
         let boosterDate = Calendar.current.date(byAdding: .minute, value: 5, to: now) ?? now
         let hourlyDate = Calendar.current.date(byAdding: .hour, value: 1, to: now) ?? now
 
-        let boosterEntry = YearJourneyMediumEntry(
-            date: boosterDate,
-            progress: info.progress,
-            dayOfYear: info.dayOfYear,
-            totalDaysInYear: info.totalDaysInYear,
-            theme: theme,
-            config: config,
-            activeDayEvent: activeEvent
-        )
+        // 자정 엔트리: 날짜가 바뀌는 순간 다음 재로드를 기다리지 않고 새 날짜 값으로 전환한다.
+        // 엔트리마다 자기 날짜로 값을 계산해, 23시 55분 이후의 +5분 엔트리도 전날 값을 보여주지 않게 한다.
+        let entryDates = ([now, boosterDate] + [nextMidnight(after: now)].compactMap { $0 }).sorted()
+        let entries = entryDates.map { makeEntry(for: $0, theme: theme, config: config) }
 
-        let timeline = Timeline(entries: [entry, boosterEntry], policy: .after(hourlyDate))
+        let timeline = Timeline(entries: entries, policy: .after(hourlyDate))
         completion(timeline)
     }
 }
