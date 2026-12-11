@@ -24,6 +24,34 @@ Year/month progress tracker with character themes (Companions). iPhone-only. App
 
 ---
 
+## Product Vision & Core Value
+
+> **"Time passing" is uncomfortable news. YearJourney makes it something you *want* to look at.**
+
+**Origin**
+- A Threads post showed a horizontal bar with a "here" marker: "this much of the year has already passed." Seeing time as a visual position hit much harder than a number — so it belongs in a widget.
+- Existing widget apps had two problems:
+  1. **Looks** — a widget sits on the home screen every day, so it *must* be pretty. Few matched the desired design.
+  2. **Emotional burden** — for people with goals or challenges, constantly seeing time slip away creates anxiety. The creator ended up hiding the widget, then — looking at cute cat photos to feel better — realized the answer. That is YearJourney.
+
+**What it is**
+- A very simple widget: a progress bar showing where today sits in the year, with a value below (percentage, D-Day, etc.).
+- **The Companion is the heart, strength, and life of the app.** A cute character stands on the progress bar at today's position, walking the year's journey *with* the user. The default companion is a **black cat**.
+- The goal is not to soften the information, but to turn a source of pressure into something comforting and fun to check.
+
+**Validated by users** — App Store reviews consistently say:
+- "I can see the flow of time at a glance, and it's cute."
+- "Time slipping away often worries me, but the cat is so cute."
+- "I end up looking at it often."
+
+**Implications for every decision**
+- The Companion comes first. Never let layout, data, or new features clip, hide, crowd, or diminish the character — its visibility and charm are non-negotiable.
+- Keep the widget minimal and beautiful; it lives on the user's home screen every day.
+- Tone stays warm and companion-like, never alarming or guilt-inducing (copy, D-Day, notifications, year-end moments included).
+- Visual correctness of the character's position (e.g., near 100% at year-end, day rollover) directly affects the core experience.
+
+---
+
 ## Architecture & Tech Stack
 
 **Frameworks:** SwiftUI, WidgetKit, StoreKit, Combine
