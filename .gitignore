@@ -1,4 +1,18 @@
-YearJourney/YearJourney.xcodeproj/project.xcworkspace/xcuserdata/gojeongseog.xcuserdatad/UserInterfaceState.xcuserstate
-
 # macOS
 .DS_Store
+
+# Xcode
+build/
+DerivedData/
+**/xcuserdata/
+**/*.xcuserstate
+
+# Swift Package Manager
+.packages/
+
+# Claude Code (personal)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python
+__pycache__/
