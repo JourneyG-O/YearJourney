@@ -14,6 +14,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		D713C26330CC410B004D8853 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D7BDAC9B2ECDFC6A0015FC22 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D7BDACA22ECDFC6A0015FC22;
+			remoteInfo = YearJourney;
+		};
 		D7B0A9C62ED05E1E007CB1EB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D7BDAC9B2ECDFC6A0015FC22 /* Project object */;
@@ -38,6 +45,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D713C25F30CC410B004D8853 /* YearJourneyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YearJourneyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D78272422EFC20CA00DBF2B9 /* YearJourneyWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = YearJourneyWidgetExtension.entitlements; sourceTree = "<group>"; };
 		D7AF63232F1DF17100D92B27 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		D7B0A9B82ED05E1C007CB1EB /* YearJourneyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YearJourneyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -89,6 +97,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		D713C26030CC410B004D8853 /* YearJourneyTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YearJourneyTests;
+			sourceTree = "<group>";
+		};
 		D7B0A9BE2ED05E1C007CB1EB /* YearJourneyWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -109,6 +122,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		D713C25C30CC410B004D8853 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D7B0A9B52ED05E1C007CB1EB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -145,6 +165,7 @@
 				D78272422EFC20CA00DBF2B9 /* YearJourneyWidgetExtension.entitlements */,
 				D7BDACA52ECDFC6A0015FC22 /* YearJourney */,
 				D7B0A9BE2ED05E1C007CB1EB /* YearJourneyWidget */,
+				D713C26030CC410B004D8853 /* YearJourneyTests */,
 				D7B0A9B92ED05E1C007CB1EB /* Frameworks */,
 				D7BDACA42ECDFC6A0015FC22 /* Products */,
 			);
@@ -155,6 +176,7 @@
 			children = (
 				D7BDACA32ECDFC6A0015FC22 /* YearJourney.app */,
 				D7B0A9B82ED05E1C007CB1EB /* YearJourneyWidgetExtension.appex */,
+				D713C25F30CC410B004D8853 /* YearJourneyTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -162,6 +184,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		D713C25E30CC410B004D8853 /* YearJourneyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D713C26530CC410B004D8853 /* Build configuration list for PBXNativeTarget "YearJourneyTests" */;
+			buildPhases = (
+				D713C25B30CC410B004D8853 /* Sources */,
+				D713C25C30CC410B004D8853 /* Frameworks */,
+				D713C25D30CC410B004D8853 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D713C26430CC410B004D8853 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D713C26030CC410B004D8853 /* YearJourneyTests */,
+			);
+			name = YearJourneyTests;
+			packageProductDependencies = (
+			);
+			productName = YearJourneyTests;
+			productReference = D713C25F30CC410B004D8853 /* YearJourneyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		D7B0A9B72ED05E1C007CB1EB /* YearJourneyWidgetExtension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D7B0A9CA2ED05E1E007CB1EB /* Build configuration list for PBXNativeTarget "YearJourneyWidgetExtension" */;
@@ -215,9 +260,13 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2600;
+				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					D713C25E30CC410B004D8853 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = D7BDACA22ECDFC6A0015FC22;
+					};
 					D7B0A9B72ED05E1C007CB1EB = {
 						CreatedOnToolsVersion = 26.0;
 					};
@@ -254,11 +303,19 @@
 			targets = (
 				D7BDACA22ECDFC6A0015FC22 /* YearJourney */,
 				D7B0A9B72ED05E1C007CB1EB /* YearJourneyWidgetExtension */,
+				D713C25E30CC410B004D8853 /* YearJourneyTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		D713C25D30CC410B004D8853 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D7B0A9B62ED05E1C007CB1EB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -276,6 +333,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		D713C25B30CC410B004D8853 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D7B0A9B42ED05E1C007CB1EB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -293,6 +357,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		D713C26430CC410B004D8853 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D7BDACA22ECDFC6A0015FC22 /* YearJourney */;
+			targetProxy = D713C26330CC410B004D8853 /* PBXContainerItemProxy */;
+		};
 		D7B0A9C72ED05E1E007CB1EB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = D7B0A9B72ED05E1C007CB1EB /* YearJourneyWidgetExtension */;
@@ -301,6 +370,50 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		D713C26630CC410B004D8853 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = S2A2JAHX9A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.stannum.YearJourneyTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YearJourney.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/YearJourney";
+			};
+			name = Debug;
+		};
+		D713C26730CC410B004D8853 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = S2A2JAHX9A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.stannum.YearJourneyTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YearJourney.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/YearJourney";
+			};
+			name = Release;
+		};
 		D7B0A9CB2ED05E1E007CB1EB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -567,6 +680,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		D713C26530CC410B004D8853 /* Build configuration list for PBXNativeTarget "YearJourneyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D713C26630CC410B004D8853 /* Debug */,
+				D713C26730CC410B004D8853 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		D7B0A9CA2ED05E1E007CB1EB /* Build configuration list for PBXNativeTarget "YearJourneyWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
