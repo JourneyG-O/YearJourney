@@ -78,10 +78,10 @@ extension ThemeAssets {
                 "cat_cheese_04"
             ],
             companionTintImages: [
-                "cat_journey_01_tint",
-                "cat_journey_02_tint",
-                "cat_journey_03_tint",
-                "cat_journey_04_tint"
+                "cat_cheese_01_tint",
+                "cat_cheese_02_tint",
+                "cat_cheese_03_tint",
+                "cat_cheese_04_tint"
             ],
             goalImageName: "cat_fish",
             goalTintImageName: "cat_fish_tint",
