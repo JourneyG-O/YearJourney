@@ -23,14 +23,8 @@ struct YearJourneySmallEntry: TimelineEntry {
 
 struct YearJourneySmallProvider: TimelineProvider {
 
-    private func activateThemeEventsIfNeeded() {
-        for event in TimedThemeEvent.all where TimedThemeEventManager.shouldActivate(event) {
-            TimedThemeEventManager.activate(event)
-            break
-        }
-    }
-
     private func currentTheme() -> ThemeAssets {
+        BoxEventThemeRestorer.restoreIfNeeded()
         let id = AppGroupStore.defaults.string(forKey: WidgetKeys.selectedThemeID)
         return ThemeCatalog.theme(for: id)
     }
@@ -85,7 +79,6 @@ struct YearJourneySmallProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<YearJourneySmallEntry>) -> Void) {
-        activateThemeEventsIfNeeded()
         let now = Date()
         let theme = currentTheme()
         let config = currentConfig()

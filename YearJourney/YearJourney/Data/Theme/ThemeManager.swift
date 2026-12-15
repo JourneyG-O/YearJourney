@@ -19,8 +19,13 @@ final class ThemeManager: ObservableObject {
     init(defaults: UserDefaults = AppGroupStore.defaults) {
         self.userDefaults = defaults
 
+        let didRestoreTheme = BoxEventThemeRestorer.restoreIfNeeded(in: defaults)
         let savedID = defaults.string(forKey: WidgetKeys.selectedThemeID)
         self.currentTheme = ThemeCatalog.theme(for: savedID)
+
+        if didRestoreTheme {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     func selectTheme(_ theme: ThemeAssets) {
@@ -31,13 +36,6 @@ final class ThemeManager: ObservableObject {
         userDefaults.set(theme.id.rawValue, forKey: WidgetKeys.selectedThemeID)
 
         // 3) 위젯들도 새 테마를 반영하도록 요청
-        WidgetCenter.shared.reloadAllTimelines()
-    }
-
-    /// AppGroupStore에 직접 쓰여진 선택 테마를 메모리 상태에 반영
-    func refresh() {
-        let savedID = userDefaults.string(forKey: WidgetKeys.selectedThemeID)
-        currentTheme = ThemeCatalog.theme(for: savedID)
         WidgetCenter.shared.reloadAllTimelines()
     }
 }

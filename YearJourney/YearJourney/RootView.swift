@@ -13,13 +13,10 @@ struct RootView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.requestReview) private var requestReview
     @EnvironmentObject private var dayEventManager: DayEventManager
-    @EnvironmentObject private var themeManager: ThemeManager
 
     @State private var deepLinkEvent: DayEvent? = nil
-    @State private var showBoxOnboarding = false
     @State private var selectedTab = 0
     @State private var reviewRequested = false
-    @AppStorage("showDayTabBadge") private var showDayTabBadge = false
 
     init() {
         UITabBar.appearance().unselectedItemTintColor = UIColor.systemGray
@@ -46,7 +43,6 @@ struct RootView: View {
                     Image(systemName: "calendar.badge.clock")
                     Text("D-Day")
                 }
-                .badge(showDayTabBadge ? "" : nil)
                 .tag(2)
 
             WidgetsView()
@@ -57,18 +53,12 @@ struct RootView: View {
                 .tag(3)
         }
         .onChange(of: selectedTab) { _, tab in
-            if tab == 2 { showDayTabBadge = false }
             requestReviewIfEligible(tab: tab)
         }
         .tint(.primary)
-        .onAppear { checkBoxOnboarding() }
-        .onChange(of: themeManager.currentTheme.themeID) { _, _ in checkBoxOnboarding() }
         .onOpenURL { url in handleDeepLink(url) }
         .sheet(item: $deepLinkEvent) { event in
             DayEventFormView(editing: event)
-        }
-        .fullScreenCover(isPresented: $showBoxOnboarding) {
-            BoxEventOnboardingView()
         }
     }
 
@@ -83,28 +73,10 @@ struct RootView: View {
         requestReview()
     }
 
-    // MARK: - Box Onboarding
-
-    private func checkBoxOnboarding() {
-        if let event = activeThemeEvent {
-            showBoxOnboarding = !TimedThemeEventManager.isShown(event)
-        }
-    }
-
-    private var activeThemeEvent: TimedThemeEvent? {
-        TimedThemeEvent.all.first { $0.themeID == themeManager.currentTheme.themeID }
-    }
-
     // MARK: - Deep Link
 
     private func handleDeepLink(_ url: URL) {
         guard url.scheme == "yearjourney" else { return }
-
-        // yearjourney://box-event
-        if url.host == "box-event" {
-            checkBoxOnboarding()
-            return
-        }
 
         // yearjourney://dday/{eventId}
         guard url.host == "dday",

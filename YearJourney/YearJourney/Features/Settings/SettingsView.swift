@@ -161,21 +161,6 @@ private extension SettingsView {
                     : "Grant Journey Pass")
             }
             .foregroundStyle(.blue)
-
-            Button {
-                TimedThemeEventManager.reset(.boxCat2026)
-            } label: {
-                Text(verbatim: "Reset Box Event")
-            }
-            .foregroundStyle(.orange)
-
-            Button {
-                TimedThemeEventManager.debugForceActivate(.boxCat2026)
-                WidgetCenter.shared.reloadAllTimelines()
-            } label: {
-                Text(verbatim: "Test Widget Box Event")
-            }
-            .foregroundStyle(.red)
         }
     }
     #endif

@@ -20,14 +20,8 @@ struct YearJourneyMediumEntry: TimelineEntry {
 
 struct YearJourneyMediumProvider: TimelineProvider {
 
-    private func activateThemeEventsIfNeeded() {
-        for event in TimedThemeEvent.all where TimedThemeEventManager.shouldActivate(event) {
-            TimedThemeEventManager.activate(event)
-            break
-        }
-    }
-
     private func currentTheme() -> ThemeAssets {
+        BoxEventThemeRestorer.restoreIfNeeded()
         let id = AppGroupStore.defaults.string(forKey: WidgetKeys.selectedThemeID)
         return ThemeCatalog.theme(for: id)
     }
@@ -88,7 +82,6 @@ struct YearJourneyMediumProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<YearJourneyMediumEntry>) -> ()) {
-        activateThemeEventsIfNeeded()
         let now = Date()
         let theme = currentTheme()
         let config = currentConfig()
@@ -117,13 +110,6 @@ struct YearJourneyMediumWidgetEntryView: View {
         return URL(string: "yearjourney://dday/\(event.event.id.uuidString)")
     }
 
-    // 박스 테마일 때 위젯 전체 탭 → 온보딩으로 연결
-    private var boxEventURL: URL? {
-        entry.theme.themeID == .boxCat
-            ? URL(string: "yearjourney://box-event")
-            : nil
-    }
-
     var body: some View {
         YearJourneyMediumWidgetView(
             progress: entry.progress,
@@ -137,7 +123,6 @@ struct YearJourneyMediumWidgetEntryView: View {
         )
         .padding()
         .containerBackground(entry.theme.widgetBackground, for: .widget)
-        .widgetURL(boxEventURL)
     }
 }
 
