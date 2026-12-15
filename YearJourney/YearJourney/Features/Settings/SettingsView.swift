@@ -161,6 +161,12 @@ private extension SettingsView {
                     : "Grant Journey Pass")
             }
             .foregroundStyle(.blue)
+
+            NavigationLink {
+                PoseTestView()
+            } label: {
+                Text(verbatim: "포즈 테스트")
+            }
         }
     }
     #endif

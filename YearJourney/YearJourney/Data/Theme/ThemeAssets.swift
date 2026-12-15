@@ -314,6 +314,11 @@ extension ThemeAssets {
         if let index = fixIndex, companionImages.indices.contains(index) {
             return index
         }
+        #if DEBUG
+        if let index = DebugPose.pinnedIndex, companionImages.indices.contains(index) {
+            return index
+        }
+        #endif
         return companionImages.indices.randomElement() ?? 0
     }
 
@@ -332,6 +337,18 @@ extension ThemeAssets {
         return source[index]
     }
 }
+
+#if DEBUG
+/// 포즈 테스트 화면에서 고정한 포즈 — 위젯이 랜덤 대신 사용한다. (nil이면 랜덤)
+enum DebugPose {
+    private static let key = "debug.pinnedPoseIndex"
+
+    static var pinnedIndex: Int? {
+        get { AppGroupStore.defaults.object(forKey: key) as? Int }
+        set { AppGroupStore.defaults.set(newValue, forKey: key) }
+    }
+}
+#endif
 
 /// 테마 카탈로그 (목록 모음)
 enum ThemeCatalog {

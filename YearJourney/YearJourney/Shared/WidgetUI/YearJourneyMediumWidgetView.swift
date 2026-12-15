@@ -17,6 +17,7 @@ struct YearJourneyMediumWidgetView: View {
     let isTintMode: Bool
     let isGoalObtained: Bool
     var isPreview: Bool = false
+    var fixedPoseIndex: Int? = nil
     var activeDayEvent: ActiveDayEvent? = nil
     var bubbleTapURL: URL? = nil
 
@@ -51,6 +52,7 @@ struct YearJourneyMediumWidgetView: View {
                 isTintMode: isTintMode,
                 isGoalObtained: isGoalObtained,
                 isPreview: isPreview,
+                fixedPoseIndex: fixedPoseIndex,
                 activeDayEvent: resolvedDayEvent,
                 bubbleTapURL: bubbleTapURL
             )
