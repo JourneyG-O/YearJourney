@@ -13,6 +13,7 @@ struct YearJourneyMediumEntry: TimelineEntry {
     let progress: Double
     let dayOfYear: Int
     let totalDaysInYear: Int
+    let isGoalObtained: Bool
     let theme: ThemeAssets
     let config: WidgetConfig
     let activeDayEvent: ActiveDayEvent?
@@ -48,6 +49,7 @@ struct YearJourneyMediumProvider: TimelineProvider {
             progress: info.progress,
             dayOfYear: info.dayOfYear,
             totalDaysInYear: info.totalDaysInYear,
+            isGoalObtained: info.isLastMonthOfYear,
             theme: theme,
             config: config,
             activeDayEvent: currentDayEvent(on: date)
@@ -61,6 +63,7 @@ struct YearJourneyMediumProvider: TimelineProvider {
             progress: info.progress,
             dayOfYear: info.dayOfYear,
             totalDaysInYear: info.totalDaysInYear,
+            isGoalObtained: info.isLastMonthOfYear,
             theme: currentTheme(),
             config: currentConfig(),
             activeDayEvent: nil
@@ -74,6 +77,7 @@ struct YearJourneyMediumProvider: TimelineProvider {
             progress: info.progress,
             dayOfYear: info.dayOfYear,
             totalDaysInYear: info.totalDaysInYear,
+            isGoalObtained: info.isLastMonthOfYear,
             theme: currentTheme(),
             config: currentConfig(),
             activeDayEvent: currentDayEvent()
@@ -118,6 +122,7 @@ struct YearJourneyMediumWidgetEntryView: View {
             theme: entry.theme,
             config: entry.config,
             isTintMode: isTintMode,
+            isGoalObtained: entry.isGoalObtained,
             activeDayEvent: entry.activeDayEvent,
             bubbleTapURL: bubbleTapURL
         )
@@ -148,6 +153,7 @@ struct YearJourneyMediumWidget: Widget {
         progress: 0.3,
         dayOfYear: 110,
         totalDaysInYear: 365,
+        isGoalObtained: false,
         theme: .catBasic,
         config: WidgetConfig.defaultConfig(for: .medium),
         activeDayEvent: nil

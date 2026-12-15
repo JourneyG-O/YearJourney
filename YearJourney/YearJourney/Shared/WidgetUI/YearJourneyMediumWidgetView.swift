@@ -15,6 +15,7 @@ struct YearJourneyMediumWidgetView: View {
     let theme: ThemeAssets
     let config: WidgetConfig
     let isTintMode: Bool
+    let isGoalObtained: Bool
     var isPreview: Bool = false
     var activeDayEvent: ActiveDayEvent? = nil
     var bubbleTapURL: URL? = nil
@@ -48,6 +49,7 @@ struct YearJourneyMediumWidgetView: View {
                 progress: progress,
                 theme: theme,
                 isTintMode: isTintMode,
+                isGoalObtained: isGoalObtained,
                 isPreview: isPreview,
                 activeDayEvent: resolvedDayEvent,
                 bubbleTapURL: bubbleTapURL

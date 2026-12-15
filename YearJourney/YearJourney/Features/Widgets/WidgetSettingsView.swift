@@ -131,6 +131,7 @@ struct WidgetSettingsView: View {
                 theme: themeManager.currentTheme,
                 config: draftConfig,
                 isTintMode: false,
+                isGoalObtained: yearInfo.isLastMonthOfYear,
                 isPreview: true,
                 activeDayEvent: activeEvent
             )

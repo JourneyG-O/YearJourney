@@ -50,6 +50,7 @@ struct WidgetsView: View {
                             theme: themeManager.currentTheme,
                             config: mediumConfig,
                             isTintMode: false,
+                            isGoalObtained: yearInfo.isLastMonthOfYear,
                             isPreview: true,
                             activeDayEvent: activeEvent
                         )

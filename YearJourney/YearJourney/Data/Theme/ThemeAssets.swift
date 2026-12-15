@@ -30,6 +30,10 @@ struct ThemeAssets: Identifiable, Codable, Equatable {
     let companionImages: [String]
     let companionTintImages: [String]
 
+    /// 목표물을 손에 넣은 포즈 — 12월에 사용
+    let companionGoalImages: [String]
+    let companionGoalTintImages: [String]
+
     let goalImageName: String
     let goalTintImageName: String
 
@@ -60,6 +64,18 @@ extension ThemeAssets {
             "cat_journey_03_tint",
             "cat_journey_04_tint"
         ],
+        companionGoalImages: [
+            "cat_journey_goal_01",
+            "cat_journey_goal_02",
+            "cat_journey_goal_03",
+            "cat_journey_goal_04"
+        ],
+        companionGoalTintImages: [
+            "cat_journey_goal_01_tint",
+            "cat_journey_goal_02_tint",
+            "cat_journey_goal_03_tint",
+            "cat_journey_goal_04_tint"
+        ],
         goalImageName: "cat_fish",
         goalTintImageName: "cat_fish_tint",
         isPremium: false,
@@ -81,6 +97,18 @@ extension ThemeAssets {
                 "cat_cheese_02_tint",
                 "cat_cheese_03_tint",
                 "cat_cheese_04_tint"
+            ],
+            companionGoalImages: [
+                "cat_cheese_goal_01",
+                "cat_cheese_goal_02",
+                "cat_cheese_goal_03",
+                "cat_cheese_goal_04"
+            ],
+            companionGoalTintImages: [
+                "cat_cheese_goal_01_tint",
+                "cat_cheese_goal_02_tint",
+                "cat_cheese_goal_03_tint",
+                "cat_cheese_goal_04_tint"
             ],
             goalImageName: "cat_fish",
             goalTintImageName: "cat_fish_tint",
@@ -104,6 +132,18 @@ extension ThemeAssets {
                 "pony_mocha_03_tint",
                 "pony_mocha_04_tint"
             ],
+            companionGoalImages: [
+                "pony_mocha_goal_01",
+                "pony_mocha_goal_02",
+                "pony_mocha_goal_03",
+                "pony_mocha_goal_04"
+            ],
+            companionGoalTintImages: [
+                "pony_mocha_goal_01_tint",
+                "pony_mocha_goal_02_tint",
+                "pony_mocha_goal_03_tint",
+                "pony_mocha_goal_04_tint"
+            ],
             goalImageName: "pony_carrot",
             goalTintImageName: "pony_carrot_tint",
             isPremium: true,
@@ -125,6 +165,18 @@ extension ThemeAssets {
                 "ghost_roo_02_tint",
                 "ghost_roo_03_tint",
                 "ghost_roo_04_tint"
+            ],
+            companionGoalImages: [
+                "ghost_roo_goal_01",
+                "ghost_roo_goal_02",
+                "ghost_roo_goal_03",
+                "ghost_roo_goal_04"
+            ],
+            companionGoalTintImages: [
+                "ghost_roo_goal_01_tint",
+                "ghost_roo_goal_02_tint",
+                "ghost_roo_goal_03_tint",
+                "ghost_roo_goal_04_tint"
             ],
             goalImageName: "ghost_pumpkin",
             goalTintImageName: "ghost_pumpkin_tint",
@@ -148,6 +200,18 @@ extension ThemeAssets {
                 "slime_jelly_03_tint",
                 "slime_jelly_04_tint"
             ],
+            companionGoalImages: [
+                "slime_jelly_goal_01",
+                "slime_jelly_goal_02",
+                "slime_jelly_goal_03",
+                "slime_jelly_goal_04"
+            ],
+            companionGoalTintImages: [
+                "slime_jelly_goal_01_tint",
+                "slime_jelly_goal_02_tint",
+                "slime_jelly_goal_03_tint",
+                "slime_jelly_goal_04_tint"
+            ],
             goalImageName: "slime_potion",
             goalTintImageName: "slime_potion_tint",
             isPremium: true,
@@ -169,6 +233,18 @@ extension ThemeAssets {
             "cat_underwater_02_tint",
             "cat_underwater_03_tint",
             "cat_underwater_04_tint"
+        ],
+        companionGoalImages: [
+            "cat_underwater_goal_01",
+            "cat_underwater_goal_02",
+            "cat_underwater_goal_03",
+            "cat_underwater_goal_04"
+        ],
+        companionGoalTintImages: [
+            "cat_underwater_goal_01_tint",
+            "cat_underwater_goal_02_tint",
+            "cat_underwater_goal_03_tint",
+            "cat_underwater_goal_04_tint"
         ],
         goalImageName: "cat_underwater_fish",
         goalTintImageName: "cat_fish_tint",
@@ -242,8 +318,14 @@ extension ThemeAssets {
     }
 
     /// 확정된 인덱스로 컴패니언 이미지 이름을 반환한다.
-    func companionImageName(isTintMode: Bool, index: Int) -> String {
-        let source = isTintMode ? companionTintImages : companionImages
+    /// `isGoalObtained`면 목표물을 손에 넣은 포즈를 사용한다. 두 포즈 배열의 개수는 같아야 한다.
+    func companionImageName(isTintMode: Bool, isGoalObtained: Bool, index: Int) -> String {
+        let source: [String]
+        if isGoalObtained {
+            source = isTintMode ? companionGoalTintImages : companionGoalImages
+        } else {
+            source = isTintMode ? companionTintImages : companionImages
+        }
         guard source.indices.contains(index) else {
             return goalImageName(isTintMode: isTintMode)
         }

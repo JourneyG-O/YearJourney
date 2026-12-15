@@ -12,6 +12,7 @@ struct YearProgressInfo {
     let progress: Double
     let dayOfYear: Int
     let totalDaysInYear: Int
+    let isLastMonthOfYear: Bool
 }
 
 struct MonthProgressInfo {
@@ -52,11 +53,16 @@ enum ProgressCalculator {
         let clampedDay = max(1, min(totalDaysInYear, dayOfYear))
         let progress = Double(clampedDay) / Double(totalDaysInYear)
         
+        // 6) 올해의 마지막 달(12월)인지 — 다음 해 첫날의 한 달 전 이후인지로 판단
+        let startOfLastMonth = calendar.date(byAdding: .month, value: -1, to: startOfNextYear) ?? startOfNextYear
+        let isLastMonthOfYear = date >= startOfLastMonth && date < startOfNextYear
+
         return YearProgressInfo(
             date: date,
             progress: progress,
             dayOfYear: clampedDay,
-            totalDaysInYear: totalDaysInYear
+            totalDaysInYear: totalDaysInYear,
+            isLastMonthOfYear: isLastMonthOfYear
         )
     }
     
