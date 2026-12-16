@@ -55,6 +55,14 @@ struct LastMonthOfYearTests {
 struct ThemeAssetsTests {
 
     @Test(arguments: ThemeCatalog.all)
+    func mainImageChangesWhenGoalIsObtained(theme: ThemeAssets) {
+        #expect(theme.mainImageName(isGoalObtained: false) == theme.mainImageName)
+        #expect(theme.mainImageName(isGoalObtained: true) == theme.mainGoalImageName)
+        #expect(UIImage(named: theme.mainImageName) != nil)
+        #expect(UIImage(named: theme.mainGoalImageName) != nil)
+    }
+
+    @Test(arguments: ThemeCatalog.all)
     func everyPoseHasAllImages(theme: ThemeAssets) {
         let groups = [theme.companionImages, theme.companionTintImages,
                       theme.companionGoalImages, theme.companionGoalTintImages]

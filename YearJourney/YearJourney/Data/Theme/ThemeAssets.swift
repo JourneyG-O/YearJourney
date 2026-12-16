@@ -27,6 +27,8 @@ struct ThemeAssets: Identifiable, Codable, Equatable {
     let displayName: String
 
     let mainImageName: String
+    /// 목표물을 손에 넣은 메인 이미지 — 12월에 사용
+    let mainGoalImageName: String
     let companionImages: [String]
     let companionTintImages: [String]
 
@@ -40,6 +42,11 @@ struct ThemeAssets: Identifiable, Codable, Equatable {
     let isPremium: Bool
     let productID: String? // StoreKit IAP Product ID (무료 테마면 nil)
 
+    /// Today 화면의 메인 이미지 이름을 반환한다.
+    func mainImageName(isGoalObtained: Bool) -> String {
+        isGoalObtained ? mainGoalImageName : mainImageName
+    }
+
     /// 목표 이미지를 안전하게 하나 선택해서 변환
     func goalImageName(isTintMode: Bool) -> String {
         isTintMode ? goalTintImageName : goalImageName
@@ -52,6 +59,7 @@ extension ThemeAssets {
         themeID: .catBasic,
         displayName: "Journey",
         mainImageName: "cat_journey_main",
+        mainGoalImageName: "cat_journey_goal_main",
         companionImages: [
             "cat_journey_01",
             "cat_journey_02",
@@ -86,6 +94,7 @@ extension ThemeAssets {
             themeID: .catCheese,
             displayName: "Cheese",
             mainImageName: "cat_cheese_main",
+            mainGoalImageName: "cat_cheese_goal_main",
             companionImages: [
                 "cat_cheese_01",
                 "cat_cheese_02",
@@ -120,6 +129,7 @@ extension ThemeAssets {
             themeID: .ponyMocha,
             displayName: "Mocha",
             mainImageName: "pony_mocha_main",
+            mainGoalImageName: "pony_mocha_goal_main",
             companionImages: [
                 "pony_mocha_01",
                 "pony_mocha_02",
@@ -154,6 +164,7 @@ extension ThemeAssets {
             themeID: .ghostRoo,
             displayName: "Roo",
             mainImageName: "ghost_roo_main",
+            mainGoalImageName: "ghost_roo_goal_main",
             companionImages: [
                 "ghost_roo_01",
                 "ghost_roo_02",
@@ -188,6 +199,7 @@ extension ThemeAssets {
             themeID: .slimeJelly,
             displayName: "Jelly",
             mainImageName: "slime_jelly_main",
+            mainGoalImageName: "slime_jelly_goal_main",
             companionImages: [
                 "slime_jelly_01",
                 "slime_jelly_02",
@@ -222,6 +234,7 @@ extension ThemeAssets {
         themeID: .catUnderwater,
         displayName: "Underwater Journey",
         mainImageName: "cat_underwater_main",
+        mainGoalImageName: "cat_underwater_goal_main",
         companionImages: [
             "cat_underwater_01",
             "cat_underwater_02",

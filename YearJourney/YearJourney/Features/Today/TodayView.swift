@@ -141,7 +141,7 @@ struct TodayView: View {
     private var companionView: some View {
         GeometryReader { geo in
             let side = geo.size.width
-            Image(themeManager.currentTheme.mainImageName)
+            Image(themeManager.currentTheme.mainImageName(isGoalObtained: info.isLastMonthOfYear))
                 .resizable()
                 .scaledToFit()
                 .frame(width: side, height: side)
