@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "cat_journey_goal_02_tint.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "ghost_roo_goal_01_tint.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

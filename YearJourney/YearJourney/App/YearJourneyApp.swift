@@ -21,13 +21,6 @@ struct YearJourneyApp: App {
                 .environmentObject(dayEventManager)
                 .task {
                     await storeManager.updateCustomerProductStatus()
-
-                    // 타이밍 테마 이벤트 조건 체크 — 충족 시 자동으로 이벤트 테마 적용
-                    for event in TimedThemeEvent.all where TimedThemeEventManager.shouldActivate(event) {
-                        TimedThemeEventManager.activate(event)
-                        themeManager.refresh()
-                        break
-                    }
                 }
         }
     }

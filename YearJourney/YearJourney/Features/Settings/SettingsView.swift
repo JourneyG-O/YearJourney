@@ -162,20 +162,11 @@ private extension SettingsView {
             }
             .foregroundStyle(.blue)
 
-            Button {
-                TimedThemeEventManager.reset(.boxCat2026)
+            NavigationLink {
+                PoseTestView()
             } label: {
-                Text(verbatim: "Reset Box Event")
+                Text(verbatim: "포즈 테스트")
             }
-            .foregroundStyle(.orange)
-
-            Button {
-                TimedThemeEventManager.debugForceActivate(.boxCat2026)
-                WidgetCenter.shared.reloadAllTimelines()
-            } label: {
-                Text(verbatim: "Test Widget Box Event")
-            }
-            .foregroundStyle(.red)
         }
     }
     #endif

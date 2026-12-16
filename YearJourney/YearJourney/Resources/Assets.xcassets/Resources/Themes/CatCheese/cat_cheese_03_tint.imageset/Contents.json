@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "cat_cheese_03_tint.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
