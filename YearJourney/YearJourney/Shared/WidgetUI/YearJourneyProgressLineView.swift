@@ -23,7 +23,8 @@ struct YearJourneyProgressLineView: View {
             let height = proxy.size.height
 
             let goalSize: CGFloat = 40
-            let lineWidth = width - goalSize / 2
+            // 막대는 좌우 여백이 같도록 전체 폭을 쓰고, 목표물은 막대 끝에 중심을 맞춰 절반이 여백으로 나간다.
+            let lineWidth = width
 
             let clampedProgress = max(0.0, min(1.0, progress))
             let travelerX = lineWidth * clampedProgress
